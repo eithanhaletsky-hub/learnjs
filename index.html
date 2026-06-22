@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnJS - למד JavaScript מאפס</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body>
+
+  <!-- Particles Background -->
+  <div class="particles"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">JS</div>
+        <span>LearnJS</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#hero" class="active">בית</a></li>
+          <li><a href="#lessons">שיעורים</a></li>
+          <li><a href="#lesson-variables">משתנים</a></li>
+          <li><a href="#lesson-functions">פונקציות</a></li>
+          <li><a href="#lesson-arrays">מערכים</a></li>
+        </ul>
+      </nav>
+
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+    </div>
+
+    <div class="progress-bar-container">
+      <div class="progress-bar"></div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-content animate-in">
+      <div class="hero-badge">⚡ מדריך חינמי ואינטראקטיבי</div>
+      <h1>
+        למד <span class="gradient-text">JavaScript</span><br>
+        מאפס עד גיבור
+      </h1>
+      <p>
+        הסברים ברורים בעברית, דוגמאות קוד אמיתיות, תרגילים אינטראקטיביים ובחנים.
+        הכל מההתחלה - בלי ידע מוקדם.
+      </p>
+      <div class="hero-buttons">
+        <a href="#lessons" class="btn btn-primary">🚀 התחל ללמוד</a>
+        <a href="#lesson-intro" class="btn btn-outline">📖 שיעור ראשון</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-number">12</div>
+          <div class="stat-label">שיעורים</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">20+</div>
+          <div class="stat-label">דוגמאות קוד</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">10+</div>
+          <div class="stat-label">תרגילים</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">12</div>
+          <div class="stat-label">בחנים</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sidebar TOC -->
+  <aside class="sidebar">
+    <h4>📋 תוכן</h4>
+    <ul id="sidebar-list"></ul>
+  </aside>
+
+  <!-- Lessons Section -->
+  <section class="section" id="lessons">
+    <div class="section-header">
+      <h2>📚 השיעורים</h2>
+      <p>לחץ על כל שיעור כדי לפתוח אותו. תרגל, תבדוק, ותתקדם!</p>
+    </div>
+
+    <!-- Progress Tracker -->
+    <div class="completion-bar">
+      <div class="completion-circle">
+        <svg viewBox="0 0 60 60" width="64" height="64">
+          <defs>
+            <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#6c63ff"/>
+              <stop offset="100%" style="stop-color:#00d4aa"/>
+            </linearGradient>
+          </defs>
+          <circle class="circle-bg" cx="30" cy="30" r="26"/>
+          <circle class="circle-fill" cx="30" cy="30" r="26"/>
+        </svg>
+        <div class="completion-text">0%</div>
+      </div>
+      <div class="completion-info">
+        <h4>ההתקדמות שלך</h4>
+        <p>השלמת 0 מתוך 10 תרגילים</p>
+      </div>
+    </div>
+
+    <!-- Lessons Container -->
+    <div id="lessons-container"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>🚀 LearnJS - למד JavaScript מאפס | נבנה עם ❤️ לחינוך</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
