@@ -658,6 +658,337 @@ const lessons = [
       correct: 2,
       explanation: 'reduce מצטבר: 0+1=1, 1+2=3, 3+3=6'
     }
+  },
+
+  // ===== PRACTICE EXERCISES =====
+  {
+    id: 'practice1',
+    number: 13,
+    title: 'תרגילי חזרה - חלק א',
+    subtitle: 'משתנים, סוגי נתונים ואופרטורים',
+    explanation: `
+      <p class="explanation">
+        הגיע הזמן לתרגל! הנה סדרת תרגילים שמכסים את מה שלמדנו עד כה. נסה לפתור כל אחד בעצמך לפני שאתה מציץ ברמז.
+      </p>
+      <div class="key-points">
+        <h4>🔑 טיפים לתרגול</h4>
+        <ul>
+          <li>נסה לפתור לבד לפני שמציצים ברמז</li>
+          <li>אם נתקעת, חזור לשיעור הרלוונטי</li>
+          <li>אין בעיה לטעות - ככה לומדים!</li>
+        </ul>
+      </div>
+    `,
+    examples: [],
+    exercise: {
+      title: 'תרגיל 1: המרת טמפרטורה',
+      description: 'כתוב קוד שממיר 100 מעלות פרנהייט לצלזיוס. הנוסחה: C = (F - 32) * 5/9. הדפס את התוצאה מעוגלת ל-2 ספרות אחרי הנקודה.',
+      initialCode: 'let fahrenheit = 100;\n\n// המר לצלזיוס והדפס\n',
+      hint: 'let celsius = (fahrenheit - 32) * 5/9; console.log(celsius.toFixed(2));',
+      check: (output) => output.trim() === '37.78',
+      successMsg: 'מצוין! 100°F = 37.78°C 🌡️',
+      failMsg: 'התשובה צריכה להיות 37.78'
+    },
+    quiz: {
+      question: 'מה מחזיר (3.14159).toFixed(2)?',
+      options: ['3.14', '"3.14"', '3.1', '3.14159'],
+      correct: 1,
+      explanation: 'toFixed(2) מעגל ל-2 ספרות ומחזיר מחרוזת: "3.14"'
+    }
+  },
+  {
+    id: 'practice2',
+    number: 14,
+    title: 'תרגילי חזרה - חלק ב',
+    subtitle: 'מחרוזות ותנאים',
+    explanation: `
+      <p class="explanation">
+        עוד תרגילים! הפעם נתמקד במחרוזות ותנאים.
+      </p>
+    `,
+    examples: [],
+    exercise: {
+      title: 'תרגיל 2: בדיקת סיסמה',
+      description: 'כתוב קוד שבודק את הסיסמה password. אם היא יותר מ-8 תווים ומכילה לפחות מספר אחד - הדפס "strong". אם היא יותר מ-8 תווים בלי מספר - הדפס "medium". אחרת - הדפס "weak".',
+      initialCode: 'let password = "hello123world";\n\n// בדוק את חוזק הסיסמה\n',
+      hint: 'בדוק password.length > 8 ו- /\\d/.test(password) כדי לבדוק אם יש מספר',
+      check: (output) => output.trim().toLowerCase() === 'strong',
+      successMsg: 'נכון! הסיסמה חזקה - ארוכה ומכילה מספרים! 🔒',
+      failMsg: 'הסיסמה "hello123world" ארוכה מ-8 תווים ומכילה מספרים - צריך להדפיס "strong"'
+    },
+    quiz: {
+      question: 'מה מחזיר /\\d/.test("abc123")?',
+      options: ['true', 'false', '"123"', 'undefined'],
+      correct: 0,
+      explanation: '\\d בודק אם יש לפחות ספרה אחת. יש 1,2,3 - אז true'
+    }
+  },
+  {
+    id: 'practice3',
+    number: 15,
+    title: 'תרגילי חזרה - חלק ג',
+    subtitle: 'לולאות ופונקציות',
+    explanation: `
+      <p class="explanation">
+        תרגילים על לולאות ופונקציות - שני הכלים החזקים ביותר שלך!
+      </p>
+    `,
+    examples: [],
+    exercise: {
+      title: 'תרגיל 3: FizzBuzz',
+      description: 'כתוב לולאה מ-1 עד 15. אם המספר מתחלק ב-3 הדפס "Fizz", אם ב-5 הדפס "Buzz", אם בשניהם הדפס "FizzBuzz", אחרת הדפס את המספר.',
+      initialCode: '// FizzBuzz מ-1 עד 15\nfor (let i = 1; i <= 15; i++) {\n  // כתוב את הלוגיקה כאן\n}\n',
+      hint: 'תתחיל בבדיקת i % 15 === 0 (מתחלק בשניהם), אחר כך i % 3, אחר כך i % 5',
+      check: (output) => {
+        const lines = output.trim().split('\n').map(l => l.trim());
+        return lines[0] === '1' && lines[2] === 'Fizz' && lines[4] === 'Buzz' && lines[14] === 'FizzBuzz';
+      },
+      successMsg: 'FizzBuzz מושלם! זה תרגיל קלאסי בראיונות עבודה! 🎯',
+      failMsg: 'בדוק: 3→Fizz, 5→Buzz, 15→FizzBuzz, שאר→מספר'
+    },
+    quiz: {
+      question: 'מה מחזיר 15 % 3?',
+      options: ['5', '0', '3', '15'],
+      correct: 1,
+      explanation: '15 מתחלק ב-3 ללא שארית, אז 15 % 3 = 0'
+    }
+  },
+  {
+    id: 'practice4',
+    number: 16,
+    title: 'תרגילי חזרה - חלק ד',
+    subtitle: 'מערכים ואובייקטים',
+    explanation: `
+      <p class="explanation">
+        תרגילים שמשלבים מערכים, אובייקטים ופונקציות ביחד.
+      </p>
+    `,
+    examples: [],
+    exercise: {
+      title: 'תרגיל 4: ניהול ציונים',
+      description: 'יש לך מערך של תלמידים (אובייקטים). מצא את התלמיד עם הציון הכי גבוה והדפס את השם והציון שלו בפורמט: "name: grade"',
+      initialCode: 'let students = [\n  { name: "Dan", grade: 85 },\n  { name: "Noa", grade: 92 },\n  { name: "Yael", grade: 78 },\n  { name: "Omer", grade: 95 },\n  { name: "Maya", grade: 88 }\n];\n\n// מצא את התלמיד עם הציון הגבוה ביותר\n',
+      hint: 'השתמש ב-reduce או ב-sort כדי למצוא את המקסימום. לדוגמה: students.reduce((best, s) => s.grade > best.grade ? s : best)',
+      check: (output) => output.trim() === 'Omer: 95',
+      successMsg: 'מעולה! מצאת את התלמיד המצטיין! 🏆',
+      failMsg: 'צריך להדפיס "Omer: 95" - התלמיד עם הציון הכי גבוה'
+    },
+    quiz: {
+      question: 'מה מחזיר [{a:1},{a:2}].find(x => x.a > 1)?',
+      options: ['{a:2}', '2', 'true', '[{a:2}]'],
+      correct: 0,
+      explanation: 'find מחזיר את האובייקט הראשון שעומד בתנאי: {a:2}'
+    }
+  },
+  {
+    id: 'practice5',
+    number: 17,
+    title: 'תרגילי חזרה - חלק ה',
+    subtitle: 'תרגילים משולבים',
+    explanation: `
+      <p class="explanation">
+        תרגילים שדורשים חשיבה ושילוב של כמה נושאים ביחד.
+      </p>
+    `,
+    examples: [],
+    exercise: {
+      title: 'תרגיל 5: ספירת מילים',
+      description: 'כתוב פונקציה wordCount שמקבלת משפט ומחזירה אובייקט שסופר כמה פעמים כל מילה מופיעה. בדוק עם "the cat and the dog and the fish".',
+      initialCode: 'function wordCount(sentence) {\n  // כתוב את הקוד כאן\n}\n\nlet result = wordCount("the cat and the dog and the fish");\nconsole.log(JSON.stringify(result));\n',
+      hint: 'פצל את המשפט עם split(" "), עבור עם forEach, ושמור ספירה באובייקט: obj[word] = (obj[word] || 0) + 1',
+      check: (output) => {
+        try {
+          const obj = JSON.parse(output.trim());
+          return obj.the === 3 && obj.and === 2 && obj.cat === 1;
+        } catch(e) { return false; }
+      },
+      successMsg: 'מדהים! בנית word counter! 📊',
+      failMsg: 'צריך להחזיר: {"the":3,"cat":1,"and":2,"dog":1,"fish":1}'
+    },
+    quiz: {
+      question: 'מה מחזיר "a b c".split(" ").length?',
+      options: ['3', '"a b c"', '5', '1'],
+      correct: 0,
+      explanation: 'split(" ") מפצל ל-["a","b","c"] - מערך באורך 3'
+    }
+  },
+
+  // ===== BIG PROJECTS =====
+  {
+    id: 'project1',
+    number: 18,
+    title: 'פרויקט: מחשבון מתקדם',
+    subtitle: '🏗️ פרויקט גדול - 60+ שורות',
+    explanation: `
+      <p class="explanation">
+        הגיע הזמן לפרויקט אמיתי! בפרויקט הזה תבנה <strong>מחשבון מתקדם</strong> שמקבל מערך של פעולות חשבוניות (כמחרוזות) ומבצע אותן אחת אחרי השנייה.
+      </p>
+      <div class="key-points">
+        <h4>🔑 דרישות הפרויקט</h4>
+        <ul>
+          <li>צור אובייקט Calculator עם מתודות: add, subtract, multiply, divide</li>
+          <li>הוסף מתודה getHistory שמחזירה את היסטוריית החישובים</li>
+          <li>הוסף מתודה undo שמבטלת את הפעולה האחרונה</li>
+          <li>הוסף מתודה reset שמאפסת הכל</li>
+          <li>טפל בחלוקה באפס (הדפס שגיאה)</li>
+          <li>הדפס את התוצאה הסופית ואת ההיסטוריה</li>
+        </ul>
+      </div>
+      <p class="explanation">
+        <strong>הפלט הצפוי בסוף:</strong><br>
+        Result: 13<br>
+        History: 5 items<br>
+        After undo: 15
+      </p>
+    `,
+    examples: [
+      {
+        title: 'דוגמה למבנה הפתרון',
+        code: '// מבנה מומלץ:\n// 1. צור אובייקט calculator עם:\n//    - value (ערך נוכחי)\n//    - history (מערך של פעולות)\n//\n// 2. מתודות:\n//    - add(n)      → מוסיף n לערך\n//    - subtract(n) → מחסיר n\n//    - multiply(n) → מכפיל ב-n\n//    - divide(n)   → מחלק ב-n (בדוק 0!)\n//    - getHistory() → מחזיר את ההיסטוריה\n//    - undo()      → מבטל פעולה אחרונה\n//    - reset()     → מאפס הכל\n//\n// 3. שרשור:\n//    calc.add(10).subtract(3).multiply(2)...',
+      }
+    ],
+    exercise: {
+      title: 'פרויקט: מחשבון מתקדם',
+      description: 'בנה מחשבון שתומך בשרשור פעולות (method chaining), היסטוריה, undo ו-reset. עקוב אחרי הדרישות למעלה.',
+      initialCode: 'function createCalculator() {\n  return {\n    value: 0,\n    history: [],\n\n    add(n) {\n      // שמור בהיסטוריה את הערך הישן\n      // עדכן את value\n      // החזר this לשרשור\n    },\n\n    subtract(n) {\n      // דומה ל-add\n    },\n\n    multiply(n) {\n      // דומה ל-add\n    },\n\n    divide(n) {\n      // בדוק חלוקה באפס!\n    },\n\n    getHistory() {\n      // החזר את אורך ההיסטוריה\n    },\n\n    undo() {\n      // שחזר את הערך האחרון מההיסטוריה\n      // החזר this\n    },\n\n    reset() {\n      // אפס value ו-history\n      // החזר this\n    }\n  };\n}\n\n// בדיקות:\nlet calc = createCalculator();\ncalc.add(10).add(5).subtract(3).multiply(2).divide(1);\nconsole.log("Result: " + calc.value);\nconsole.log("History: " + calc.getHistory() + " items");\ncalc.undo();\nconsole.log("After undo: " + calc.value);\n',
+      hint: 'בכל מתודה: this.history.push(this.value) לשמור, אז this.value += n (או כפל/חילוק), ו-return this. ב-undo: this.value = this.history.pop(). ב-divide תבדוק if (n === 0)',
+      check: (output) => {
+        const lines = output.trim().split('\n');
+        return lines[0] === 'Result: 24' && lines[1] === 'History: 5 items' && lines[2] === 'After undo: 24';
+      },
+      successMsg: 'וואו! בנית מחשבון מתקדם עם method chaining! אתה מתכנת אמיתי! 🏆',
+      failMsg: 'בדוק: 0+10=10, +5=15, -3=12, *2=24, /1=24. אחרי undo צריך לחזור ל-24 (undo את /1)'
+    },
+    quiz: {
+      question: 'למה return this חשוב במתודות?',
+      options: [
+        'זה לא חשוב',
+        'זה מאפשר method chaining - שרשור פעולות',
+        'זה מונע שגיאות',
+        'זה מאיץ את הקוד'
+      ],
+      correct: 1,
+      explanation: 'return this מחזיר את האובייקט עצמו, מה שמאפשר לשרשר: calc.add(5).subtract(3)'
+    }
+  },
+  {
+    id: 'project2',
+    number: 19,
+    title: 'פרויקט: מערכת ניהול משימות',
+    subtitle: '🏗️ פרויקט גדול - 60+ שורות',
+    explanation: `
+      <p class="explanation">
+        בפרויקט הזה תבנה <strong>מערכת ניהול משימות (Todo System)</strong> מלאה עם יצירה, מחיקה, סינון, חיפוש וסטטיסטיקות.
+      </p>
+      <div class="key-points">
+        <h4>🔑 דרישות הפרויקט</h4>
+        <ul>
+          <li>הוספת משימה עם כותרת, עדיפות (low/medium/high) וסטטוס</li>
+          <li>סימון משימה כ-done</li>
+          <li>מחיקת משימה לפי ID</li>
+          <li>סינון לפי עדיפות או סטטוס</li>
+          <li>חיפוש לפי טקסט בכותרת</li>
+          <li>סטטיסטיקות: כמה משימות סה"כ, כמה done, כמה pending</li>
+        </ul>
+      </div>
+      <p class="explanation">
+        <strong>הפלט הצפוי:</strong><br>
+        Total: 4, Done: 1, Pending: 3<br>
+        High priority: 2<br>
+        Search "learn": 1
+      </p>
+    `,
+    examples: [
+      {
+        title: 'מבנה מומלץ',
+        code: '// TodoManager:\n// - tasks = []  (מערך של משימות)\n// - nextId = 1  (מונה ID)\n//\n// כל משימה:\n// { id, title, priority, done, createdAt }\n//\n// מתודות:\n// - addTask(title, priority)\n// - completeTask(id)\n// - deleteTask(id)\n// - filterByPriority(priority)\n// - filterByStatus(done)\n// - search(text)\n// - getStats()',
+      }
+    ],
+    exercise: {
+      title: 'פרויקט: מערכת Todo',
+      description: 'בנה מערכת ניהול משימות עם כל הפיצ\'רים שמתוארים למעלה.',
+      initialCode: 'function createTodoManager() {\n  return {\n    tasks: [],\n    nextId: 1,\n\n    addTask(title, priority) {\n      // צור אובייקט משימה עם id, title, priority, done: false\n      // דחוף למערך tasks\n      // הגדל nextId\n      // החזר this\n    },\n\n    completeTask(id) {\n      // מצא את המשימה לפי id ושנה done ל-true\n      // החזר this\n    },\n\n    deleteTask(id) {\n      // סנן החוצה את המשימה עם ה-id הזה\n      // החזר this\n    },\n\n    filterByPriority(priority) {\n      // החזר מערך של משימות עם העדיפות הזו\n    },\n\n    filterByStatus(done) {\n      // החזר מערך של משימות לפי סטטוס\n    },\n\n    search(text) {\n      // החזר משימות שהכותרת מכילה את הטקסט\n    },\n\n    getStats() {\n      // החזר אובייקט עם total, done, pending\n    }\n  };\n}\n\n// בדיקות:\nlet todo = createTodoManager();\ntodo.addTask("Buy groceries", "low")\n    .addTask("Learn JavaScript", "high")\n    .addTask("Fix bug", "high")\n    .addTask("Read book", "medium");\n\ntodo.completeTask(1);\n\nlet stats = todo.getStats();\nconsole.log(`Total: ${stats.total}, Done: ${stats.done}, Pending: ${stats.pending}`);\nconsole.log("High priority: " + todo.filterByPriority("high").length);\nconsole.log("Search \\"learn\\": " + todo.search("Learn").length);\n',
+      hint: 'addTask: this.tasks.push({id: this.nextId++, title, priority, done: false}). completeTask: this.tasks.find(t => t.id === id).done = true. getStats: {total: this.tasks.length, done: this.tasks.filter(t=>t.done).length, pending: ...}',
+      check: (output) => {
+        const lines = output.trim().split('\n');
+        return lines[0] === 'Total: 4, Done: 1, Pending: 3' && lines[1] === 'High priority: 2' && lines[2].includes('1');
+      },
+      successMsg: 'פנטסטי! בנית מערכת Todo מלאה! אפשר להוסיף לזה UI ויש לך אפליקציה אמיתית! 🚀',
+      failMsg: 'בדוק: 4 משימות, 1 done (הראשונה), 3 pending, 2 high priority, חיפוש "Learn" מוצא 1'
+    },
+    quiz: {
+      question: 'מה ההבדל בין find ל-filter?',
+      options: [
+        'אין הבדל',
+        'find מחזיר את הראשון, filter מחזיר מערך של כולם',
+        'filter מהיר יותר',
+        'find עובד רק על מספרים'
+      ],
+      correct: 1,
+      explanation: 'find מחזיר את האלמנט הראשון שעונה על התנאי, filter מחזיר מערך של כל האלמנטים'
+    }
+  },
+  {
+    id: 'project3',
+    number: 20,
+    title: 'פרויקט: מנתח טקסט',
+    subtitle: '🏗️ פרויקט גדול - 60+ שורות',
+    explanation: `
+      <p class="explanation">
+        בפרויקט הזה תבנה <strong>מנתח טקסט (Text Analyzer)</strong> שמקבל טקסט ומחלץ ממנו מידע מפורט: מילים, משפטים, תווים, תדירות מילים, המילה הארוכה ביותר, ועוד.
+      </p>
+      <div class="key-points">
+        <h4>🔑 דרישות הפרויקט</h4>
+        <ul>
+          <li>ספירת מילים, משפטים ותווים (בלי רווחים)</li>
+          <li>מציאת המילה הארוכה ביותר</li>
+          <li>ממוצע אורך מילה</li>
+          <li>5 המילים הנפוצות ביותר (בסדר יורד)</li>
+          <li>האם הטקסט מכיל מספרים</li>
+          <li>הפיכת טקסט ל-Title Case (אות ראשונה גדולה בכל מילה)</li>
+        </ul>
+      </div>
+      <p class="explanation">
+        <strong>הפלט הצפוי:</strong><br>
+        Words: 14<br>
+        Sentences: 3<br>
+        Chars: 63<br>
+        Longest: JavaScript<br>
+        Avg length: 4.50<br>
+        Top words: the(3) is(2) a(2) javascript(1) great(1)<br>
+        Has numbers: false<br>
+        Title: The Quick Brown Fox. JavaScript Is Great. It Is A Fun Language.
+      </p>
+    `,
+    examples: [
+      {
+        title: 'מבנה מומלץ',
+        code: '// TextAnalyzer - פונקציה שמחזירה אובייקט עם מתודות:\n//\n// analyze(text) - מפעיל את כל הניתוחים:\n//   wordCount()      - כמות מילים\n//   sentenceCount()  - כמות משפטים (לפי . ! ?)\n//   charCount()      - תווים בלי רווחים\n//   longestWord()    - המילה הארוכה ביותר\n//   avgWordLength()  - ממוצע אורך מילה\n//   topWords(n)      - n מילים נפוצות\n//   hasNumbers()     - יש מספרים?\n//   toTitleCase()    - Title Case',
+      }
+    ],
+    exercise: {
+      title: 'פרויקט: מנתח טקסט',
+      description: 'בנה מנתח טקסט מלא עם כל הפיצ\'רים המתוארים למעלה.',
+      initialCode: 'function createTextAnalyzer() {\n  return {\n    text: "",\n    words: [],\n\n    analyze(text) {\n      this.text = text.trim();\n      this.words = this.text.split(/\\s+/);\n      return this;\n    },\n\n    wordCount() {\n      // החזר כמות מילים\n    },\n\n    sentenceCount() {\n      // ספור נקודות, סימני קריאה ושאלה\n    },\n\n    charCount() {\n      // ספור תווים בלי רווחים\n    },\n\n    longestWord() {\n      // מצא את המילה הארוכה ביותר\n      // נקה סימני פיסוק מהמילה\n    },\n\n    avgWordLength() {\n      // ממוצע אורך מילים (נקי מסימני פיסוק)\n    },\n\n    topWords(n) {\n      // החזר n מילים נפוצות כמערך של {word, count}\n      // המר הכל ל-lowercase\n    },\n\n    hasNumbers() {\n      // בדוק אם יש מספרים בטקסט\n    },\n\n    toTitleCase() {\n      // אות ראשונה גדולה בכל מילה\n    }\n  };\n}\n\n// בדיקות:\nlet analyzer = createTextAnalyzer();\nanalyzer.analyze("the quick brown fox. JavaScript is great. It is a fun language the the.");\n\nconsole.log("Words: " + analyzer.wordCount());\nconsole.log("Sentences: " + analyzer.sentenceCount());\nconsole.log("Chars: " + analyzer.charCount());\nconsole.log("Longest: " + analyzer.longestWord());\nconsole.log("Avg length: " + analyzer.avgWordLength().toFixed(2));\nconsole.log("Top words: " + analyzer.topWords(5).map(w => w.word + "(" + w.count + ")").join(" "));\nconsole.log("Has numbers: " + analyzer.hasNumbers());\nconsole.log("Title: " + analyzer.toTitleCase());\n',
+      hint: 'wordCount: this.words.length. sentenceCount: this.text.split(/[.!?]+/).filter(s=>s.trim()).length. longestWord: נקה מילים עם .replace(/[^a-zA-Z]/g,"") ומצא עם reduce. topWords: בנה אובייקט ספירה, המר למערך עם Object.entries, מיין וחתוך.',
+      check: (output) => {
+        const lines = output.trim().split('\n');
+        return lines[0] === 'Words: 14' && lines[1] === 'Sentences: 3' && lines[3] === 'Longest: JavaScript';
+      },
+      successMsg: 'אלוף! בנית מנתח טקסט מקצועי! אתה מוכן לפרויקטים אמיתיים! 🎓🏆',
+      failMsg: 'בדוק: 14 מילים, 3 משפטים, המילה הארוכה ביותר היא JavaScript'
+    },
+    quiz: {
+      question: 'מה עושה /[.!?]+/ ב-split?',
+      options: [
+        'מחפש בדיוק את התווים .!?',
+        'מפצל לפי כל רצף של . או ! או ?',
+        'מחליף תווים',
+        'בודק אם יש סימני פיסוק'
+      ],
+      correct: 1,
+      explanation: '[.!?]+ זה regex שתופס רצף אחד או יותר של נקודה, קריאה, או שאלה'
+    }
   }
 ];
 
